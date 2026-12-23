@@ -31,7 +31,7 @@ figure { margin: 0; }
 
 .section { position: relative; overflow: clip; }
 
-/* Shared section head: red bar hangs in the gutter, eyebrow + title stack, "more" link sits at the title's foot. */
+/* Shared section head: red bar hangs in the gutter, eyebrow + title stack, "more" link sits under the title. */
 .section-head { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: end; }
 .eyebrow-bar {
   position: absolute; top: 0; left: calc(-1 * min(24px, var(--gutter) - 6px));
@@ -42,7 +42,8 @@ figure { margin: 0; }
 .section-title .line { display: block; overflow: hidden; }
 .section-title .line > span { display: block; }
 .more-link {
-  position: relative; margin-bottom: 8.7px; padding-bottom: 7.3px;
+  grid-column: 1 / -1; justify-self: start;
+  position: relative; margin-top: 12px; padding-bottom: 7.3px;
   font-size: 15px; line-height: 18px; font-weight: 700; color: #111; white-space: nowrap;
 }
 .more-link::after {

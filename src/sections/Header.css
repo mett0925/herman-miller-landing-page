@@ -322,16 +322,42 @@
     gap: 6px;
   }
   .menu-top {
-    padding: 72px 24px 16px;
+    padding: 60px 24px 8px;
   }
+  /* Sized by screen height, so the whole menu fits without scrolling. */
+  .menu-link {
+    padding: clamp(6px, 1.6svh, 10px) 0;
+    font-size: clamp(20px, 4svh, 26px);
+  }
+  .menu-lang {
+    margin-top: 0;
+  }
+  /* The button moves beside the text to save height. */
   .menu-news {
-    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
+    padding: 14px 24px;
+  }
+  .menu-news-title {
+    margin-top: 6px;
+    font-size: 18px;
+  }
+  .menu-news-meta {
+    margin-top: 4px;
+  }
+  .menu-news-link {
+    grid-area: 1 / 2 / span 3;
+    margin-top: 0;
+    padding: 0 18px;
   }
   .menu-foot {
     flex-wrap: wrap;
-    gap: 4px 20px;
+    gap: 0 16px;
     min-height: 0;
-    padding: 12px 24px;
+    padding: 4px 24px;
+    font-size: 12px;
   }
   .menu-mark {
     display: none;
