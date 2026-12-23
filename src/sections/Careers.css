@@ -1,0 +1,30 @@
+.careers { color: #fff; }
+.careers-bg, .careers-dim { position: absolute; inset: 0; }
+.careers-bg { overflow: hidden; }
+.careers-bg img { width: 100%; height: 100%; object-fit: cover; }
+.careers-dim { background: rgba(6, 6, 6, 0.45); } /* the comp's 0.2 left white text on bright patches of the photo */
+
+/* 460 tall at 1920: title at 156, buttons end 106 above the foot. */
+.careers-body {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 156px 0 106px;
+}
+.careers-title { font-size: clamp(24px, 1rem + 1.355vw, 42px); line-height: 1.19; font-weight: 700; text-wrap: balance; }
+.careers-desc { margin-top: 20.8px; font-size: clamp(16px, 0.9rem + 0.2vw, 18px); line-height: 22px; font-weight: 500; text-wrap: balance; }
+.careers-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 51px; }
+
+.careers-btn {
+  width: 196px; height: 54px; border-radius: 27px;
+  display: flex; align-items: center; justify-content: center; gap: 0.3em; /* flex drops the space before the arrow */
+  font-size: 15px;
+  transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+.careers-btn { background: #fff; color: var(--red); font-weight: 700; }
+.careers-btn:hover { background: var(--red); color: #fff; }
+
+@media (max-width: 767px) {
+  .careers-body { min-height: 520px; justify-content: center; padding: 80px 0; }
+  .careers-desc { margin-top: 14px; line-height: 26px; }
+  .careers-actions { gap: 12px; margin-top: 32px; }
+  .careers-btn { width: 160px; height: 50px; }
+}

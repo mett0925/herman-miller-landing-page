@@ -1,0 +1,345 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  color: #fff;
+  transition:
+    background 0.4s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.header.is-scrolled {
+  background: rgba(17, 17, 17, 0.92);
+}
+/* Keyboard focus inside the header brings it back. */
+.header.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Brand on the left edge of the 1440 column, nav centred on the page, lang + menu flush to the right edge. */
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  height: 106px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+}
+.brand span {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gnb {
+  position: absolute; /* out of the grid, so the uneven sides do not pull it off centre */
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gnb ul {
+  display: flex;
+  gap: 55.41px;
+}
+.gnb a {
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.gnb-underline {
+  position: absolute;
+  left: 0;
+  top: 29.227px;
+  width: 64px;
+  height: 2px;
+  background: var(--red);
+}
+
+.lang {
+  margin-right: 45px;
+  font-size: 14px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-align: center;
+}
+.lang button {
+  padding-block: 4px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.lang button[aria-pressed='true'],
+.lang button:hover {
+  opacity: 1;
+}
+
+/* 44px hit area around the 28×18 icon; the negative margin keeps the icon's right edge on the column edge. */
+.menu-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+}
+.menu-btn span {
+  position: absolute;
+  right: 8px;
+  height: 2px;
+  background: #fff;
+  transition: width 0.3s;
+}
+.menu-btn span:nth-child(1) {
+  top: 13px;
+  width: 28px;
+}
+.menu-btn span:nth-child(2) {
+  top: 21px;
+  width: 28px;
+}
+.menu-btn span:nth-child(3) {
+  top: 29px;
+  width: 18px;
+}
+@media (hover: hover) {
+  .menu-btn:hover span:nth-child(3) {
+    width: 28px;
+  }
+}
+
+/* Menu (GSAP "timeline clear and rebuild"): three panels slide in from the right over a dim backdrop.
+   Hidden by default; the timeline in MenuPanel.jsx shows and hides it. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 16px;
+  /* Right edge follows the content column, so the menu button (now the X) lands in the top panel's corner. */
+  padding-right: max(
+    16px,
+    calc((100% - min(1440px, 100% - 2 * var(--gutter))) / 2 - 16px)
+  );
+}
+.menu-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+}
+.menu-panel {
+  position: relative;
+  width: min(560px, 100%);
+  transform: translateX(101%);
+}
+
+.menu-top {
+  flex: 1;
+  min-height: 0;
+  z-index: 3;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 96px 40px 32px;
+  background: #fff;
+  color: #111;
+}
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.menu-item {
+  overflow: hidden;
+}
+.menu-link {
+  display: block;
+  padding: 8px 0;
+  font-size: clamp(26px, 1rem + 1.2vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.menu-link:hover,
+.menu-link[aria-current] {
+  color: var(--red);
+}
+.menu-lang {
+  margin-top: 24px;
+  font-size: 15px;
+  color: #666;
+}
+.menu-lang button {
+  display: inline-block;
+  padding: 12px 4px;
+}
+.menu-lang button[aria-pressed='true'] {
+  color: #111;
+  font-weight: 700;
+}
+
+.menu-news {
+  z-index: 2;
+  padding: 28px 40px;
+  background: var(--red);
+  color: #fff;
+}
+.menu-news-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.menu-news-title {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.menu-news-meta {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.87);
+}
+.menu-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 44px;
+  margin-top: 18px;
+  padding: 0 22px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.menu-news-link:hover {
+  background: #111;
+  color: #fff;
+}
+
+.menu-foot {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 96px;
+  padding: 20px 40px;
+  background: #111;
+  color: #a0a0a0;
+  font-size: 14px;
+}
+.menu-policy {
+  display: flex;
+  gap: 20px;
+}
+.menu-policy a {
+  display: inline-block;
+  padding: 12px 0;
+}
+.menu-policy a:hover {
+  color: #fff;
+}
+.menu-mark {
+  margin-left: auto;
+  opacity: 0.5;
+}
+
+/* While the menu is up, the header steps aside: only the menu button (now the close X) stays, above the panels. */
+.header.is-menu-open {
+  z-index: 250;
+  background: transparent;
+  transform: none;
+  pointer-events: none;
+}
+.header.is-menu-open .menu-btn {
+  pointer-events: auto;
+}
+.header.is-menu-open :is(.brand, .gnb, .lang) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+.header :is(.brand, .gnb, .lang) {
+  transition: opacity 0.3s 0.1s;
+}
+.menu-btn span {
+  transform-origin: center;
+}
+.header.is-menu-open .menu-btn span {
+  transition: none;
+} /* GSAP drives the bars while the menu is up */
+
+@media (max-width: 1199px) {
+  .gnb ul {
+    gap: 32px;
+  }
+  /* English labels are longer; keep them clear of the brand. */
+  :lang(en) .gnb ul {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    height: 64px;
+  }
+  .brand {
+    padding-block: 6px;
+  }
+  .brand img {
+    width: 32px;
+    height: auto;
+  }
+  .brand span {
+    font-size: 17px;
+  }
+  .gnb,
+  .lang {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .menu {
+    padding: 8px;
+    gap: 6px;
+  }
+  .menu-top {
+    padding: 72px 24px 16px;
+  }
+  .menu-news {
+    padding: 20px 24px;
+  }
+  .menu-foot {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    min-height: 0;
+    padding: 12px 24px;
+  }
+  .menu-mark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: background 0.4s ease;
+  } /* the header still hides at the bottom, without sliding */
+}

@@ -1,0 +1,29 @@
+/* Same condition as the slider in animations.js. Otherwise the plain swipe row (.snap-row) stays. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section.card-slider .snap-row {
+    grid-auto-columns: 100%; justify-items: center;
+    padding-inline: 0; overflow: hidden; scroll-snap-type: none;
+    /* Solid behind the centre card, fading out to both screen edges. */
+    --fade: calc(50% - var(--card-w) / 2);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+  .card-slider .snap-row > li { grid-area: 1 / 1; width: var(--card-w); will-change: transform; }
+
+  /* Width by screen, but never taller than 72% of it. */
+  .card-slider .product-list { --card-w: min(82vw, 72svh * 3 / 5, 420px); }
+  .card-slider .product-card { aspect-ratio: 3 / 5; } /* wider than the comp's card, so the centre photo stands out */
+  .card-slider .news-list { --card-w: min(82vw, 72svh * 342 / 451, 420px); }
+
+  /* The red accent follows the centre card. */
+  .section.card-slider .product-card .product-num { background: #757575; }
+  .section.card-slider .product-card .product-bar::after { transform: scaleX(0); }
+  .section.card-slider .product-card[data-current] .product-num { background: var(--red); }
+  .section.card-slider .product-card[data-current] .product-bar::after { transform: scaleX(1); }
+
+  /* So does the caption, with or without hover. */
+  .section.card-slider li :is(.product-info, .news-info) {
+    transform: translateY(100%);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s;
+  }
+  .section.card-slider li[data-current] :is(.product-info, .news-info) { transform: none; }
+}

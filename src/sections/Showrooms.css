@@ -1,0 +1,37 @@
+.showrooms { padding-block: var(--section-y); background: #f2f2f2; }
+.showroom-list { margin-top: var(--head-gap); }
+
+/* Zigzag: photo left / copy right, then copy left / photo right. Each photo is 720×470 in the comp. */
+.showroom { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.showroom:nth-child(even) .showroom-media { order: 2; }
+
+.showroom-media { position: relative; aspect-ratio: 720 / 470; }
+.showroom-media figcaption {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 80px;
+  display: flex; flex-direction: column; justify-content: center; gap: 7px;
+  padding-left: 24px;
+  background: rgba(0, 0, 0, 0.45); color: #fff;
+  border-left: 8px solid var(--red);
+}
+.showroom-media strong { font-size: 22px; line-height: 26px; font-weight: 700; }
+.showroom-media span { font-size: 14px; line-height: 17px; color: rgba(255, 255, 255, 0.87); }
+
+/* Copy sits 128px below the photo's top edge, inset 72px (row 1) / 52px (row 2) at 1920. */
+.showroom-text { padding: clamp(32px, 6.685vw, 128.35px) 24px 0 clamp(24px, 3.75vw, 72px); }
+.showroom:nth-child(even) .showroom-text { padding-left: clamp(24px, 2.71vw, 52px); }
+.showroom-text h3 { font-size: 28px; line-height: 34px; font-weight: 700; }
+.showroom-text p { margin-top: 27.6px; }
+.showroom-text .btn-outline { margin-top: 21px; }
+
+@media (max-width: 767px) {
+  .showroom { grid-template-columns: 1fr; }
+  .showroom + .showroom { margin-top: 56px; }
+  .showroom:nth-child(even) .showroom-media { order: 0; }
+  .showroom-text,
+  .showroom:nth-child(even) .showroom-text { padding: 24px 0 0; }
+  .showroom-text h3 { font-size: 22px; line-height: 30px; }
+  .showroom-text p { margin-top: 12px; }
+  .showroom-text .btn-outline { margin-top: 24px; }
+  .showroom-media figcaption { height: 64px; padding-left: 16px; gap: 4px; }
+  .showroom-media strong { font-size: 18px; line-height: 22px; }
+}

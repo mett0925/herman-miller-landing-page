@@ -1,0 +1,25 @@
+.sustainability { padding-block: var(--section-y); background: #fff; }
+
+/* Comp: two 708-wide columns, 24px apart; photo + three-point list, then two captioned photos. */
+/* The comp sets this two-line title 4px tighter to its eyebrow than the other sections. */
+.sustainability .section-title { margin-top: 26px; }
+.sus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+.sus-media, .sus-photo .media { aspect-ratio: 708 / 420; }
+
+.sus-points { display: grid; grid-template-rows: repeat(3, 1fr); }
+.sus-points li { min-height: 140px; padding-top: 24.68px; border-top: 2px solid #111; }
+.sus-points li > * { display: block; }
+.sus-num { font-size: 14px; line-height: 16.7px; font-weight: 700; color: var(--red); }
+.sus-title { margin-top: 16px; font-size: 28px; line-height: 33.4px; font-weight: 700; }
+.sus-desc { margin-top: 14.5px; font-size: 17px; line-height: 20px; color: #666; }
+
+.sus-photo figcaption { margin-top: 19.725px; font-size: 15px; line-height: 24px; font-weight: 600; color: #444; }
+
+@media (max-width: 767px) {
+  .sus-grid { grid-template-columns: 1fr; row-gap: 32px; margin-top: 32px; }
+  .sus-points { grid-template-rows: none; }
+  .sus-points li { min-height: 0; padding: 20px 0 24px; }
+  .sus-title { margin-top: 10px; font-size: 22px; line-height: 28px; }
+  .sus-desc { margin-top: 8px; font-size: 16px; line-height: 26px; }
+  .sus-photo figcaption { margin-top: 12px; }
+}

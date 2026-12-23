@@ -1,0 +1,63 @@
+.products { padding-block: var(--section-y); background: #f2f2f2; }
+.product-list { margin-top: var(--head-gap); grid-auto-columns: minmax(240px, 34vw); }
+
+/* Card 278.4×540 in the comp; the ratio holds at every width. */
+.product-card { position: relative; aspect-ratio: 278.4 / 540; overflow: hidden; color: #fff; }
+.product-card > a, .product-card .media { position: absolute; inset: 0; }
+.product-card .media::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.12); }
+
+.product-num {
+  position: absolute; left: 0; top: 0; width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  background: #757575; font-size: 16px; font-weight: 700;
+  transition: background 0.4s;
+}
+.product-info {
+  position: absolute; left: 0; right: 0; bottom: 0; min-height: 190px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 48.7px 24px 24px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.product-en { font-size: 14px; line-height: 16.7px; color: rgba(255, 255, 255, 0.87); }
+.product-ko { margin-top: 8px; font-size: 28px; line-height: 33.4px; font-weight: 700; }
+.product-desc { margin-top: 21px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.93); }
+.product-bar {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; background: #2d2d2d;
+  overflow: hidden;
+}
+.product-bar::after {
+  content: ''; position: absolute; inset: 0; background: var(--red);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* First card is the active one in the design. */
+.product-card:first-child .product-num { background: var(--red); }
+.product-card:first-child .product-bar::after { transform: scaleX(1); }
+
+/* Pointer devices: hovering hands the red accent to that card. */
+@media (hover: hover) {
+  .product-list:hover .product-card:hover .product-num { background: var(--red); }
+  .product-list:hover .product-card:first-child:not(:hover) .product-num { background: #757575; }
+  .product-list:hover .product-card:hover .product-bar::after { transform: scaleX(1); }
+  .product-list:hover .product-card:first-child:not(:hover) .product-bar::after { transform: scaleX(0); }
+  /* At rest only the photo shows; the caption rises from the bottom edge on hover or keyboard focus.
+     Touch screens have no hover, so they keep the caption visible. */
+  .product-info { transform: translateY(100%); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+  .product-card:hover .product-info,
+  .product-card:focus-within .product-info { transform: none; }
+}
+
+/* Wide screens: the comp's five-up row. Narrower: a swipeable row (.snap-row). */
+@media (min-width: 1200px) {
+  .snap-row.product-list {
+    grid-auto-flow: row; grid-template-columns: repeat(5, 1fr);
+    overflow: visible; margin-inline: 0; padding-inline: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-list { grid-auto-columns: 72vw; }
+  .product-info { min-height: 0; padding: 28px 20px 30px; }
+  .product-ko { font-size: 24px; line-height: 30px; }
+  .product-desc { margin-top: 12px; font-size: 14px; }
+}

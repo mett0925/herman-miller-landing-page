@@ -1,0 +1,20 @@
+.soon-notice {
+  position: fixed; left: 50%; bottom: 32px; z-index: 300;
+  max-width: calc(100% - 2 * var(--gutter));
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.soon-notice.is-shown { transform: translate(-50%, 0); opacity: 1; }
+.soon-notice p {
+  padding: 16px 24px 16px 20px; border-left: 4px solid var(--red);
+  background: #111; color: rgba(255, 255, 255, 0.87);
+  font-size: 15px; line-height: 22px;
+}
+.soon-notice strong { color: #fff; font-weight: 700; }
+
+/* Unavailable destinations look and feel clickable; the click brings up the notice. */
+[aria-disabled='true'] { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .soon-notice { transition: none; }
+}
