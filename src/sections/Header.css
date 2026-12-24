@@ -142,8 +142,7 @@
 }
 
 .menu-top {
-  flex: 1;
-  min-height: 0;
+  min-height: 0; /* as tall as its links; scrolls only on short screens */
   z-index: 3;
   overflow-y: auto;
   display: flex;
@@ -155,8 +154,6 @@
 .menu-list {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  flex: 1;
 }
 .menu-item {
   overflow: hidden;
